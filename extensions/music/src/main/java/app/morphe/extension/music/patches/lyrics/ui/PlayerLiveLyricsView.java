@@ -292,7 +292,11 @@ public final class PlayerLiveLyricsView extends View
     }
 
     private int activeViewportWidth() {
-        return Math.max(0, getWidth() - (launchAvailable ? chevronReservePx : 0));
+        return Math.max(0, getWidth() - (isChevronVisible() ? chevronReservePx : 0));
+    }
+
+    private boolean isChevronVisible() {
+        return launchAvailable && !Settings.HIDE_PLAYER_ARROWS.get();
     }
 
     private static int chevronTotalDp() {
@@ -2092,7 +2096,7 @@ public final class PlayerLiveLyricsView extends View
     }
 
     private void drawChevron(Canvas canvas, float alphaScale) {
-        if (!launchAvailable) {
+        if (!isChevronVisible()) {
             return;
         }
         final int alpha = Math.round(CHEVRON_BASE_ALPHA * PlayerLiveLyricsSupport.clamp01(alphaScale));
