@@ -101,7 +101,15 @@ public final class ShortsActionButtonsPatch {
      * @param iconName Name of the drawable resource, a 24dp icon. It is tinted white.
      * @param labelKey Key of the string resource of the label, which is also the content description.
      */
-    private record ActionButton(String iconName, String labelKey, BooleanSupplier isShown, Runnable onClick) {
+    private record ActionButton(String iconName, String labelKey, BooleanSupplier isShown,
+                                BooleanSupplier isShownInClearScreen, Runnable onClick) {
+    }
+
+    /**
+     * @param button The added button.
+     * @param view The cell of the button in the added layout.
+     */
+    private record ButtonCell(ActionButton button, View view) {
     }
 
     /**
@@ -114,6 +122,7 @@ public final class ShortsActionButtonsPatch {
                     "yt_outline_experimental_player_full_enter_alt_vd_theme_24",
                     "morphe_shorts_clear_screen_button_label",
                     () -> isClearScreenIncluded() && Settings.SHORTS_CLEAR_SCREEN_BUTTON.get(),
+                    () -> Settings.SHORTS_CLEAR_SCREEN_SHOW_CLEAR_SCREEN_BUTTON.get(),
                     ShortsActionButtonsPatch::enterClearScreen
             ),
             new ActionButton(
@@ -122,6 +131,7 @@ public final class ShortsActionButtonsPatch {
                     "morphe_download",
                     () -> Settings.SHORTS_DOWNLOAD_ACTION_BUTTON.get()
                             && Settings.SHORTS_DOWNLOAD_ACTION_BUTTON.isAvailable(),
+                    () -> Settings.SHORTS_CLEAR_SCREEN_SHOW_DOWNLOAD_BUTTON.get(),
                     ShortsActionButtonsPatch::download
             )
     );
@@ -454,6 +464,13 @@ public final class ShortsActionButtonsPatch {
         /** The added buttons, or null if no button is shown. */
         @Nullable
         private final LinearLayout layout;
+        /** The cells of the added action buttons. */
+        private final List<ButtonCell> buttonCells = new ArrayList<>();
+        /** Where the layout was last shown, kept while Clear Screen hides the action buttons. */
+        private boolean hasLastShown;
+        private float lastShownX;
+        private float lastShownY;
+        private float lastShownAlpha;
 
         /** Action buttons from top to bottom, found by the last scan. The last one is the sound button. */
         private List<WeakReference<View>> buttonRefs = new ArrayList<>();
@@ -514,7 +531,7 @@ public final class ShortsActionButtonsPatch {
         }
 
         @Nullable
-        private static LinearLayout createLayout(Context context, @Nullable View viewCountCell) {
+        private LinearLayout createLayout(Context context, @Nullable View viewCountCell) {
             if (!isPatchIncluded()) {
                 return null;
             }
@@ -526,7 +543,9 @@ public final class ShortsActionButtonsPatch {
 
             for (ActionButton button : BUTTONS) {
                 if (button.isShown().getAsBoolean()) {
-                    layout.addView(createButtonCell(context, button));
+                    LinearLayout cell = createButtonCell(context, button);
+                    layout.addView(cell);
+                    buttonCells.add(new ButtonCell(button, cell));
                 }
             }
             if (viewCountCell != null) {
@@ -645,9 +664,17 @@ public final class ShortsActionButtonsPatch {
                 updateViewCount(viewCountCell, viewCountLabel, overlay, buttons, footer);
             }
             if (clearScreen) {
-                hideLayout();
+                if (viewCountCell != null) {
+                    viewCountCell.setVisibility(View.GONE);
+                }
+                if (layout != null && updateClearScreenButtons() && hasLastShown && layout.isLaidOut()) {
+                    showFromLastPosition();
+                } else {
+                    hideLayout();
+                }
                 return;
             }
+            showAllButtons();
             if (buttons.isEmpty()) {
                 if (footer == null || !ShortsFilter.areAllShortsActionButtonsHidden()) {
                     hideLayout();
@@ -784,6 +811,54 @@ public final class ShortsActionButtonsPatch {
             }
         }
 
+        /**
+         * Shows or hides the added button cells for the Clear Screen state.
+         *
+         * @return If any added button is shown in the Clear Screen.
+         */
+        private boolean updateClearScreenButtons() {
+            boolean anyVisible = false;
+            for (ButtonCell buttonCell : buttonCells) {
+                final boolean visible = buttonCell.button().isShownInClearScreen().getAsBoolean();
+                final int visibility = visible ? View.VISIBLE : View.GONE;
+                if (buttonCell.view().getVisibility() != visibility) {
+                    buttonCell.view().setVisibility(visibility);
+                }
+                anyVisible |= visible;
+            }
+            return anyVisible;
+        }
+
+        /**
+         * Shows all added buttons again after Clear Screen is turned off.
+         */
+        private void showAllButtons() {
+            for (ButtonCell buttonCell : buttonCells) {
+                if (buttonCell.view().getVisibility() != View.VISIBLE) {
+                    buttonCell.view().setVisibility(View.VISIBLE);
+                }
+            }
+        }
+
+        private void showFromLastPosition() {
+            if (layout == null || !hasLastShown) {
+                hideLayout();
+                return;
+            }
+            if (layout.getX() != lastShownX) {
+                layout.setX(lastShownX);
+            }
+            if (layout.getY() != lastShownY) {
+                layout.setY(lastShownY);
+            }
+            if (layout.getAlpha() != lastShownAlpha) {
+                layout.setAlpha(lastShownAlpha);
+            }
+            if (layout.getVisibility() != View.VISIBLE) {
+                layout.setVisibility(View.VISIBLE);
+            }
+        }
+
         private void show(LinearLayout layout, float x, float y, float alpha) {
             if (alpha <= MIN_VISIBLE_ALPHA || !layout.isLaidOut() || y < 0) {
                 hideLayout();
@@ -801,6 +876,10 @@ public final class ShortsActionButtonsPatch {
             if (layout.getVisibility() != View.VISIBLE) {
                 layout.setVisibility(View.VISIBLE);
             }
+            lastShownX = x;
+            lastShownY = y;
+            lastShownAlpha = alpha;
+            hasLastShown = true;
         }
 
         private void hideLayout() {
