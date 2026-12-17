@@ -66,6 +66,11 @@ public final class CustomSeekbarThumbPatch {
      */
     private static final int MIN_RADIUS_DP = 2;
     /**
+     * Radius of the thumb while the player controls are shown, same as the 24dp height that
+     * {@link #FIT_SEEKBAR_HEIGHT_TO_RADIUS} gives while the controls are shown.
+     */
+    private static final int ALWAYS_SHOW_THUMB_RADIUS_DP = 6;
+    /**
      * Gives a thumb height of 24dp while the player controls are shown,
      * and follows the radius as the seekbar animates.
      */
@@ -267,18 +272,22 @@ public final class CustomSeekbarThumbPatch {
      */
     public static void drawCircle(Canvas canvas, float cx, float cy, float radius, Paint paint) {
         try {
-            if (Settings.CUSTOM_SEEKBAR_THUMB.get() && radius >= Dim.dp(MIN_RADIUS_DP)) {
+            final float drawRadius = Settings.ALWAYS_SHOW_SEEKBAR_THUMB.get()
+                    && radius < Dim.dp(MIN_RADIUS_DP)
+                    ? Dim.dp(ALWAYS_SHOW_THUMB_RADIUS_DP)
+                    : radius;
+            if (Settings.CUSTOM_SEEKBAR_THUMB.get() && drawRadius >= Dim.dp(MIN_RADIUS_DP)) {
                 Drawable thumb = getThumbDrawable();
                 if (thumb != null) {
-                    drawThumb(canvas, thumb, cx, cy, radius);
+                    drawThumb(canvas, thumb, cx, cy, drawRadius);
                     return;
                 }
             }
+            canvas.drawCircle(cx, cy, drawRadius, paint);
         } catch (Exception ex) {
             Logger.printException(() -> "drawCircle failure", ex);
+            canvas.drawCircle(cx, cy, radius, paint);
         }
-
-        canvas.drawCircle(cx, cy, radius, paint);
     }
 
     private static void drawThumb(Canvas canvas, Drawable thumb, float cx, float cy, float radius) {
