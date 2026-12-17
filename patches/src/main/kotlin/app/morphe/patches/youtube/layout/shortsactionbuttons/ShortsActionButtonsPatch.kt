@@ -11,6 +11,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -67,6 +69,14 @@ val shortsActionButtonsPatch = patch(
         if (is_21_20_or_greater) {
             PreferenceScreen.SHORTS_PLAYER.addPreferences(
                 SwitchPreference("morphe_shorts_clear_screen_button"),
+                PreferenceScreenPreference(
+                    key = "morphe_shorts_clear_screen_buttons_screen",
+                    sorting = Sorting.UNSORTED,
+                    preferences = setOf(
+                        SwitchPreference("morphe_shorts_clear_screen_show_clear_screen_button"),
+                        SwitchPreference("morphe_shorts_clear_screen_show_download_button")
+                    )
+                )
             )
 
             val activeStateField = ClearScreenStateEnumFingerprint.instructionMatches.last().fieldReference
