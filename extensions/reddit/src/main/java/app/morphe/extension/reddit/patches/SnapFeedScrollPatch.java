@@ -75,6 +75,13 @@ public final class SnapFeedScrollPatch {
     }
 
     /**
+     * @return If {@link FeedHookPatch} must track the feeds for this patch.
+     */
+    static boolean isTrackingFeeds() {
+        return isPatchIncluded() && Settings.SNAP_FEED_SCROLL.get();
+    }
+
+    /**
      * Injection point. Called when the feed of a custom feed is composed.
      */
     public static void onCustomFeedListState(Object state) {
@@ -139,15 +146,16 @@ public final class SnapFeedScrollPatch {
             FeedEntry feed = VolumeKeyNavigationPatch.getFeed(scrollableState);
             final LazyListState state;
             final float contentOffsetTop;
-            final boolean customFeed;
+            final boolean topBarAboveFeed;
             if (feed != null) {
                 state = feed.get();
                 contentOffsetTop = feed.contentOffsetTop;
-                customFeed = false;
-            } else if (customFeedStates.containsKey(scrollableState)) {
+                topBarAboveFeed = "SUBREDDIT".equals(FeedHookPatch.getFeedTypeName(scrollableState));
+            } else if (customFeedStates.containsKey(scrollableState)
+                    || FeedHookPatch.isFeedState(scrollableState)) {
                 state = (LazyListState) scrollableState;
                 contentOffsetTop = 0;
-                customFeed = true;
+                topBarAboveFeed = true;
             } else {
                 return behavior;
             }
@@ -163,8 +171,8 @@ public final class SnapFeedScrollPatch {
             final int viewportStart = state.patch_getViewportStart();
             // Top of a post when the top bar is shown, and when it is hidden.
             final int shownTop = viewportStart + Math.round(contentOffsetTop * density);
-            // Top bar of a custom feed is above the feed and does not hide.
-            final int hiddenTop = customFeed
+            // Top bar of custom and community feeds is above the feed and does not hide.
+            final int hiddenTop = topBarAboveFeed
                     ? shownTop
                     : viewportStart + SeeThroughStatusBarPatch.getFeedTopInset();
 
