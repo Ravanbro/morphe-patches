@@ -16,6 +16,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.volumekeys.volumeKeyNavigationPatch
+import app.morphe.patches.reddit.misc.feed.feedHookPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -45,7 +46,8 @@ val snapFeedScrollPatch = patch(
     dependsOn(
         settingsPatch,
         versionCheckPatch,
-        volumeKeyNavigationPatch
+        volumeKeyNavigationPatch,
+        feedHookPatch
     )
 
     execute {
