@@ -12,10 +12,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
+import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -37,6 +40,8 @@ private const val CUSTOM_FILTER =
     "Lapp/morphe/extension/music/patches/components/CustomFilter;"
 private const val LAYOUT_COMPONENTS_FILTER =
     "Lapp/morphe/extension/music/patches/components/LayoutComponentsFilter;"
+private const val PLAYER_ARROWS_VIEW_CLASS =
+    "app.morphe.extension.music.patches.PlayerArrowsView"
 
 val hideLayoutComponentsPatch = patch(
     name = "Hide layout components",
@@ -46,6 +51,7 @@ val hideLayoutComponentsPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         lithoFilterPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -126,6 +132,7 @@ val hideLayoutComponentsPatch = patch(
 
         PreferenceScreen.PLAYER_BUTTONS.addPreferences(
             SwitchPreference("morphe_music_hide_audio_video_toggle"),
+            SwitchPreference("morphe_music_hide_player_arrows", summary = true),
             SwitchPreference("morphe_music_hide_repeat_button"),
             SwitchPreference("morphe_music_hide_shuffle_button")
         )
@@ -327,6 +334,26 @@ val hideLayoutComponentsPatch = patch(
                     it.instructionMatches[0].index,
                     "invoke-static { p0, v$sectionListRegister }, $hideSectionMethod"
                 )
+            }
+        }
+        // endregion
+
+        // region hide the player arrows
+        val playerLayouts = mutableListOf("res/layout/watch_while_layout.xml")
+        if (is_9_39_or_greater) {
+            // Inflated instead of the layout above when a server flag defers the player.
+            playerLayouts += "res/layout/watch_while_layout_player.xml"
+        }
+        playerLayouts.forEach { playerLayout ->
+            resourceXml(playerLayout).use { layout ->
+                val targetContainer = layout.elementByAttributeOrNull(
+                    "android:id",
+                    "@id/title_and_artist_container"
+                ) ?: layout.elementByAttribute("android:id", "@id/current_song_view")
+                targetContainer.appendChild(PLAYER_ARROWS_VIEW_CLASS) {
+                    setAttribute("android:layout_width", "0dp")
+                    setAttribute("android:layout_height", "0dp")
+                }
             }
         }
         // endregion
