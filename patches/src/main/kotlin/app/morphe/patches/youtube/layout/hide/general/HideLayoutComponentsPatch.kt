@@ -513,7 +513,8 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_view_channel_button"),
             SwitchPreference("morphe_hide_visit_channel_button"),
             SwitchPreference("morphe_hide_visit_community_button"),
-            SwitchPreference("morphe_hide_web_search_results", summary = true)
+            SwitchPreference("morphe_hide_web_search_results", summary = true),
+            SwitchPreference("morphe_hide_you_tab_accounts_button", summary = true)
         )
 
         PreferenceScreen.APPEARANCE.addPreferences(

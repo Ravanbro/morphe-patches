@@ -515,6 +515,8 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup videoRecommendationLabels;
     private final StringFilterGroup videoSubtitleBadge;
     private final ByteArrayFilterGroup videoSubtitleAiLabelBuffer;
+    private final StringFilterGroup youTabAccountsButton;
+    private final ByteArrayFilterGroup youTabAccountsButtonBuffer;
 
     public LayoutComponentsFilter() {
         exceptions.addPatterns(
@@ -996,6 +998,17 @@ public final class LayoutComponentsFilter extends Filter {
                 "yt_outline_info_circle"
         );
 
+        // The Accounts button at the top of the 'You' tab is a cell button with a chevron down.
+        youTabAccountsButton = new StringFilterGroup(
+                Settings.HIDE_YOU_TAB_ACCOUNTS_BUTTON,
+                "cell_button.eml-fe"
+        );
+
+        youTabAccountsButtonBuffer = new ByteArrayFilterGroup(
+                null,
+                "yt_outline_chevron_down_black_24"
+        );
+
         final var videoThumbnail = new StringFilterGroup(
                 Settings.HIDE_VIDEO_THUMBNAIL,
                 "video_lockup_thumbnail.e"
@@ -1057,7 +1070,8 @@ public final class LayoutComponentsFilter extends Filter {
                 videoSubtitleBadge,
                 videoThumbnail,
                 videoTitle,
-                webLinkPanel
+                webLinkPanel,
+                youTabAccountsButton
         );
     }
 
@@ -1273,6 +1287,10 @@ public final class LayoutComponentsFilter extends Filter {
         if (matchedGroup == channelHandle) {
             return Utils.startsWith(path, "page_header.e")
                     && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY;
+        }
+
+        if (matchedGroup == youTabAccountsButton) {
+            return youTabAccountsButtonBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == channelProfileSubscribeButton) {
