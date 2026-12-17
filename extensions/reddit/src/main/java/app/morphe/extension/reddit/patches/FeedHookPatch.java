@@ -48,10 +48,13 @@ public final class FeedHookPatch {
     private static final class Feed {
         final WeakReference<Object> stateRef;
         final long sequenceNumber;
+        @Nullable
+        final String feedTypeName;
 
-        Feed(Object state, long sequenceNumber) {
+        Feed(Object state, long sequenceNumber, @Nullable String feedTypeName) {
             this.stateRef = new WeakReference<>(state);
             this.sequenceNumber = sequenceNumber;
+            this.feedTypeName = feedTypeName;
         }
     }
 
@@ -69,7 +72,8 @@ public final class FeedHookPatch {
     private static boolean isEnabled() {
         return FeedAutoScrollPatch.isTrackingFeeds()
                 || GlassNavigationBarTopTabs.isTrackingFeeds()
-                || RoundedPostCardsPatch.isTrackingFeeds();
+                || RoundedPostCardsPatch.isTrackingFeeds()
+                || SnapFeedScrollPatch.isTrackingFeeds();
     }
 
     static boolean isOnScreen(VisibilityFlow flow) {
@@ -116,13 +120,40 @@ public final class FeedHookPatch {
         return flow == null ? null : getFeedState(flow);
     }
 
-    private static void addFeed(@Nullable FeedContext feedContext, @Nullable Object state) {
+    /**
+     * @return If the scroll state is a tracked list feed, not a grid feed.
+     */
+    static boolean isFeedState(Object state) {
+        for (Feed feed : feeds.values()) {
+            if (feed.feedTypeName != null && feed.stateRef.get() == state) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return Name of the feed type of a tracked feed, or null if it is not tracked or is a grid feed.
+     */
+    @Nullable
+    static String getFeedTypeName(Object state) {
+        for (Feed feed : feeds.values()) {
+            if (feed.stateRef.get() == state) {
+                return feed.feedTypeName;
+            }
+        }
+        return null;
+    }
+
+    private static void addFeed(@Nullable FeedContext feedContext,
+                                @Nullable Object state,
+                                @Nullable String feedTypeName) {
         if (feedContext == null || state == null) {
             return;
         }
 
         final Feed previous = feeds.put(feedContext.patch_getFeedVisibilityFlow(),
-                new Feed(state, nextSequenceNumber++));
+                new Feed(state, nextSequenceNumber++, feedTypeName));
         if (previous == null || previous.stateRef.get() != state) {
             onFeedsChanged();
         }
@@ -149,7 +180,7 @@ public final class FeedHookPatch {
                 return;
             }
 
-            addFeed(feedContext, listState);
+            addFeed(feedContext, listState, feedType == null ? null : feedType.name());
         } catch (Exception ex) {
             Logger.printException(() -> "onListFeed failure", ex);
         }
@@ -161,7 +192,7 @@ public final class FeedHookPatch {
     public static void onGridFeed(@Nullable FeedContext feedContext, @Nullable Object gridState) {
         try {
             if (isEnabled()) {
-                addFeed(feedContext, gridState);
+                addFeed(feedContext, gridState, null);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onGridFeed failure", ex);
