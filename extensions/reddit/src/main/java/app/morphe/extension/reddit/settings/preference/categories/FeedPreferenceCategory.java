@@ -33,6 +33,7 @@ import app.morphe.extension.reddit.patches.HidePostHeaderElementsPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch;
+import app.morphe.extension.reddit.patches.HideXButtonOnPostsPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
@@ -96,7 +97,8 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 SubredditFiltersPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
-                HideAnswersPreviewPatch.isPatchIncluded();
+                HideAnswersPreviewPatch.isPatchIncluded() ||
+                HideXButtonOnPostsPatch.isPatchIncluded();
     }
 
     @Override
@@ -323,6 +325,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.ALWAYS_SHOW_HIDE
+            ));
+        }
+
+        if (HideXButtonOnPostsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_X_BUTTON_ON_POSTS
             ));
         }
 
