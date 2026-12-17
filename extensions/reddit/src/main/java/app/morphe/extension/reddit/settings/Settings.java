@@ -148,6 +148,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_SUSPENSION_BANNER = new BooleanSetting("morphe_hide_suspension_banner", FALSE, true);
     public static final BooleanSetting HIDE_TRENDING_SHELVES = new BooleanSetting("morphe_hide_trending_shelves", FALSE, true);
     public static final BooleanSetting HIDE_VIDEOS_FOR_YOU_SHELF = new BooleanSetting("morphe_hide_videos_for_you_shelf", FALSE, true);
+    public static final BooleanSetting HIDE_X_BUTTON_ON_POSTS = new BooleanSetting("morphe_hide_x_button_on_posts", FALSE);
     public static final BooleanSetting HIGH_QUALITY_AVATARS = new BooleanSetting("morphe_high_quality_avatars", TRUE);
     public static final BooleanSetting HOME_FEED_TABS = new BooleanSetting("morphe_home_feed_tabs", FALSE, true, parentNot(DISABLE_MODERN_HOME));
     public static final BooleanSetting HOME_SAVED_TAB = new BooleanSetting("morphe_home_saved_tab", FALSE, true, parentNot(DISABLE_MODERN_HOME));

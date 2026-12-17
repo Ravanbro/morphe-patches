@@ -301,6 +301,10 @@ Second \"item\" text"</string>
     <string name="morphe_always_show_hide_title">Always show Hide</string>
     <string name="morphe_always_show_hide_summary">Shows Hide in the menu of feed posts, also when Reddit shows recommendation options such as \'Show fewer posts like this\'</string>
 
+    <!-- layout.hidepost.hideXButtonOnPostsPatch -->
+    <string name="morphe_hide_x_button_on_posts_title">Hide X button on posts</string>
+    <string name="morphe_hide_x_button_on_posts_summary">Hides the X button in the header of feed posts that quickly hides a post</string>
+
     <!-- layout.interactive.hideInteractivePostsPatch -->
     <string name="morphe_hide_interactive_posts_title">Hide interactive posts</string>
     <string name="morphe_hide_interactive_posts_summary">Hides game and other interactive app posts from the home feed and other recommended feeds</string>
