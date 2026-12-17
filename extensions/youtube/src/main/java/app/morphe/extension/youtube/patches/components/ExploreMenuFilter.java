@@ -53,6 +53,8 @@ public final class ExploreMenuFilter extends Filter {
     private final StringFilterGroup incognitoExploreButton;
     private final ByteArrayFilterGroup incognitoExploreButtonBuffer;
     private final StringFilterGroup moreTabItem;
+    private final StringFilterGroup searchBarAskButton;
+    private final ByteArrayFilterGroup searchBarAskButtonBuffer;
     private final StringFilterGroup searchBarMicrophoneButton;
     private final ByteArrayFilterGroup searchBarMicrophoneButtonBuffer;
 
@@ -197,6 +199,21 @@ public final class ExploreMenuFilter extends Filter {
                 "list_item.e"
         );
 
+        // The Ask button of the search bar uses the same spark icon and panel as the Ask buttons elsewhere.
+        searchBarAskButton = new StringFilterGroup(
+                Settings.HIDE_SEARCH_BAR_ASK_BUTTON,
+                "|CellType|ContainerType|ContainerType|ContainerType|"
+        );
+
+        searchBarAskButtonBuffer = new ByteArrayFilterGroup(
+                null,
+                "PAyouchat",
+                "yt_fill_experimental_spark",
+                "yt_fill_spark",
+                "yt_outline_experimental_spark",
+                "yt_outline_spark"
+        );
+
         // Search bar at the top of the Home feed in incognito mode and for some accounts.
         searchBarMicrophoneButton = new StringFilterGroup(
                 Settings.HIDE_TOOLBAR_MICROPHONE_BUTTON,
@@ -218,6 +235,7 @@ public final class ExploreMenuFilter extends Filter {
                 legalDisclosureAndPrivacyToS,
                 moreDrawerButton,
                 moreTabItem,
+                searchBarAskButton,
                 searchBarMicrophoneButton
         );
     }
@@ -292,6 +310,11 @@ public final class ExploreMenuFilter extends Filter {
             return Utils.startsWith(path, "list_item.e")
                     && ClassicSubscriptionsLayoutPatch.HOME_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
                     && exploreMenuGroupList.check(buffer).isFiltered();
+        }
+
+        if (matchedGroup == searchBarAskButton) {
+            return Utils.startsWith(path, "search_bar_entry_point.e")
+                    && searchBarAskButtonBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == searchBarMicrophoneButton) {
