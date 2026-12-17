@@ -2112,6 +2112,10 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_shorts_clear_screen_button_title">Show \'Clear Screen\' button</string>
     <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
     <string name="morphe_shorts_clear_screen_button_label">Clear Screen</string>
+    <string name="morphe_shorts_clear_screen_buttons_screen_title">Buttons visible in Clear Screen</string>
+    <string name="morphe_shorts_clear_screen_buttons_screen_summary">Choose which Morphe buttons stay visible while Clear Screen is on</string>
+    <string name="morphe_shorts_clear_screen_show_clear_screen_button_title">Keep \'Clear Screen\' button visible</string>
+    <string name="morphe_shorts_clear_screen_show_download_button_title">Keep Download button visible</string>
     <string name="morphe_shorts_download_action_button_title">Show Download button</string>
     <string name="morphe_shorts_view_count_title">Show view count</string>
     <string name="morphe_shorts_view_count_summary">The view count of the Short is shown above the like button</string>
