@@ -174,6 +174,27 @@ internal object ProtoListMutableCopyFingerprint : Fingerprint(
 )
 
 /**
+ * The offline bottom status bar ("No connection"). Returning early from this method keeps
+ * the bar from being added to the layout.
+ */
+internal object NoConnectionStatusBarFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "offline_bottom_status_bar_connection_lost")
+    )
+)
+
+/**
+ * The offline prompt ("No connection" / "It looks like you're offline") shown on Downloads.
+ */
+internal object OfflineMealbarFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "offline_mealbar_title")
+    )
+)
+
+/**
  * The Library tab binds its floating New button as an extended button. Other fragments bind
  * a view with the same id as a different class, so the cast tells the Library button apart.
  */
