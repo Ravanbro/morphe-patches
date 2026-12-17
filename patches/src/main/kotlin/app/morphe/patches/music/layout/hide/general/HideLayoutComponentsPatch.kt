@@ -13,6 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
@@ -51,6 +52,10 @@ val hideLayoutComponentsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
+        PreferenceScreen.GENERAL.addPreferences(
+            SwitchPreference("morphe_music_hide_no_connection_bar", summary = true),
+        )
+
         PreferenceScreen.FEED.addPreferences(
             SwitchPreference("morphe_music_hide_ask_for_music_shelf"),
             SwitchPreference(
@@ -331,6 +336,12 @@ val hideLayoutComponentsPatch = patch(
         }
         // endregion
 
+        // region hide the connection lost status bar and the offline Downloads prompt
+        val hideNoConnection = "$LAYOUT_COMPONENTS_FILTER->hideNoConnectionBar()Z"
+        NoConnectionStatusBarFingerprint.method.returnEarlyIf(hideNoConnection)
+        OfflineMealbarFingerprint.method.returnEarlyIf(hideNoConnection)
+        // endregion
+
         // region hide the floating New button in the Library tab
         NewButtonFingerprint.let {
             val moveResult = it.instructionMatches[1]
@@ -343,4 +354,21 @@ val hideLayoutComponentsPatch = patch(
         }
         // endregion
     }
+}
+
+/**
+ * Returns early from a void method when the extension condition is true.
+ */
+private fun MutableMethod.returnEarlyIf(condition: String) {
+    addInstructions(
+        0,
+        """
+            $condition
+            move-result t0
+            if-eqz t0, :continue
+            return-void
+            :continue
+            nop
+        """
+    )
 }
