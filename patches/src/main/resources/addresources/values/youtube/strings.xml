@@ -1559,6 +1559,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_web_search_results_title">Hide web search results</string>
     <string name="morphe_hide_web_search_results_summary">Hides \'Result from the web\' section from search results</string>
     <string name="morphe_hide_you_may_like_section_title">Hide \'You may like\' section</string>
+    <string name="morphe_hide_you_tab_accounts_button_title">Hide \'Accounts\' button</string>
+    <string name="morphe_hide_you_tab_accounts_button_summary">Hides the Accounts button at the top of the \'You\' tab</string>
     <!-- https://logos.fandom.com/wiki/YouTube/Yoodles -->
     <string name="morphe_hide_youtube_doodles_title">Hide YouTube Doodles</string>
     <string name="morphe_hide_youtube_doodles_summary">Hides seasonal and event-based animations on the YouTube logo</string>
