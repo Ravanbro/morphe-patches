@@ -728,8 +728,8 @@ Pour accéder aux Paramètres, activez le bouton 'Paramètres' via 'Navigation' 
   <string name="morphe_hide_settings_button_title">Masquer le bouton \'Paramètres\'</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opacité de l\'arrière-plan des boutons de contrôle</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ajustez l\'opacité de l\'arrière-plan derrière les boutons de contrôle du lecteur et la barre de temps (0 est invisible, 100 est opaque)</string>
-  <string name="morphe_player_top_buttons_background_title">Arrière-plan des boutons supérieurs</string>
-  <string name="morphe_player_top_buttons_background_summary">Affiche également l\'arrière-plan des boutons de commande derrière les boutons en haut du lecteur, afin qu\'ils restent lisibles sur une vidéo lumineuse</string>
+  <string name="morphe_player_top_buttons_background_title">Arrière-plan des boutons du haut</string>
+  <string name="morphe_player_top_buttons_background_summary">Affiche également l\'arrière-plan derrière les boutons de contrôle situés en haut du lecteur, afin qu\'ils restent lisibles sur une vidéo lumineuse</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Arrière-plan des contrôles du lecteur en verre</string>
   <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des boutons de contrôle du lecteur, la durée de la vidéo et les actions rapides en plein écran sont affichées avec effet verre dépoli. Nécessite Android 12 ou version ultérieure</string>

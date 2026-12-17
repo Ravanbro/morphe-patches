@@ -729,7 +729,7 @@ Para acceder a los ajustes, activa el botón de ajustes a través de Navegación
   <string name="morphe_player_control_buttons_background_opacity_title">Opacidad del fondo de los botones de control</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ajusta la opacidad del fondo detrás de los botones de control del reproductor y la barra de tiempo (0 es invisible, 100 es opaco)</string>
   <string name="morphe_player_top_buttons_background_title">Fondo de los botones superiores</string>
-  <string name="morphe_player_top_buttons_background_summary">Muestra también el fondo de los botones de control detrás de los botones en la parte superior del reproductor, para que sigan siendo legibles sobre un video brillante</string>
+  <string name="morphe_player_top_buttons_background_summary">Muestra también el fondo de los botones de control detrás de los botones en la parte superior del reproductor, para que sigan siendo legibles sobre un vídeo brillante</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fondo de controles del reproductor de cristal</string>
   <string name="morphe_glass_player_control_buttons_summary">Dibuja el fondo de los botones de control del reproductor, el tiempo del vídeo y las acciones rápidas de pantalla completa como cristal esmerilado. Requiere Android 12 o posterior</string>
@@ -742,7 +742,7 @@ Para acceder a los ajustes, activa el botón de ajustes a través de Navegación
   <string name="morphe_glass_player_control_buttons_tint_entry_orange">Naranja</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cian</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Personalizado</string>
-  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambiente (colores del video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambiente (colores del vídeo)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Color de tinte de los controles del reproductor de cristal</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">El color personalizado del cristal de los controles del reproductor</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensidad del tinte de los controles del reproductor de cristal</string>
