@@ -585,7 +585,8 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_invite_to_message_card", summary = true),
             SwitchPreference("morphe_hide_notifications_menu_header", summary = true),
             SwitchPreference("morphe_hide_surveys", summary = true),
-            SwitchPreference("morphe_hide_unavailable_videos_hidden_banner", summary = true)
+            SwitchPreference("morphe_hide_unavailable_videos_hidden_banner", summary = true),
+            SwitchPreference("morphe_hide_you_tab_accounts_button", summary = true)
         )
 
         PreferenceScreen.APPEARANCE.addPreferences(
