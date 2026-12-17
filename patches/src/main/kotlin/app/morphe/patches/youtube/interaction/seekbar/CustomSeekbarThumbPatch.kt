@@ -38,6 +38,7 @@ val customSeekbarThumbPatch = patch(
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
         PreferenceScreen.SEEKBAR.addPreferences(
+            SwitchPreference("morphe_always_show_seekbar_thumb", summary = true),
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_custom_seekbar_thumb", summary = true),
                 NonInteractivePreference(

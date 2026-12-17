@@ -512,6 +512,8 @@ Info: May not work on live streams"</string>
     <string name="morphe_swap_save_and_queue_actions_summary">Tap for queue options, tap and hold to save to Watch later</string>
 
     <!-- interaction.seekbar.customSeekbarThumbPatch -->
+    <string name="morphe_always_show_seekbar_thumb_title">Always show seekbar thumb</string>
+    <string name="morphe_always_show_seekbar_thumb_summary">Keeps the seekbar thumb visible while the player controls are hidden</string>
     <string name="morphe_custom_seekbar_thumb_title">Enable custom seekbar thumb</string>
     <string name="morphe_custom_seekbar_thumb_summary">Replace the seekbar thumb with a custom image or animated GIF</string>
     <string name="morphe_custom_seekbar_thumb_file_title">Thumb image</string>
