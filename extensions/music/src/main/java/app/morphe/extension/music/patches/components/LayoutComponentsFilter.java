@@ -193,6 +193,13 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
+     */
+    public static boolean hideNoConnectionBar() {
+        return Settings.HIDE_NO_CONNECTION_BAR.get();
+    }
+
+    /**
+     * Injection point.
      * Called before the search suggestions response is shown.
      *
      * @param suggestionsList The search suggestions list.
