@@ -1021,6 +1021,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DISABLE_PRECISE_SEEKING_GESTURE = new BooleanSetting("morphe_disable_precise_seeking_gesture", FALSE);
     public static final BooleanSetting EXPAND_LIVE_STREAM_DVR_DURATION = new BooleanSetting("morphe_expand_live_stream_dvr_duration", FALSE);
     public static final BooleanSetting FULLSCREEN_LARGE_SEEKBAR = new BooleanSetting("morphe_fullscreen_large_seekbar", FALSE);
+    public static final BooleanSetting ALWAYS_SHOW_SEEKBAR_THUMB = new BooleanSetting("morphe_always_show_seekbar_thumb", FALSE);
     public static final BooleanSetting HIDE_SEEKBAR = new BooleanSetting("morphe_hide_seekbar", FALSE, true);
     public static final BooleanSetting HIDE_SEEKBAR_THUMBNAIL = new BooleanSetting("morphe_hide_seekbar_thumbnail", FALSE, true);
     public static final BooleanSetting HIDE_TIMESTAMP = new BooleanSetting("morphe_hide_timestamp", FALSE);
