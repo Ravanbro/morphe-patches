@@ -12,7 +12,11 @@ import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.shared.NavigationBar;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
  * Color of the icons of the action bar, which YouTube changes with the page behind the bar,
@@ -25,6 +29,25 @@ public final class ActionBarMenu {
     private static Integer iconColor;
 
     private static final Event<Integer> onIconColorChange = new Event<>();
+
+    static {
+        try {
+            // The Shorts player colors the action bar icons white. Leaving it can keep the menu
+            // of the page that was shown before, so its color is not set again by YouTube.
+            ShortsPlayerState.getOnChange().addObserver((Boolean open) -> {
+                if (!open) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
+            });
+            NavigationBar.addOnNavigationButtonChangedListener(activeButton -> {
+                if (activeButton != NavigationBar.NavigationButton.SHORTS) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "ActionBarMenu listener setup failure", ex);
+        }
+    }
 
     /**
      * Injection point.
