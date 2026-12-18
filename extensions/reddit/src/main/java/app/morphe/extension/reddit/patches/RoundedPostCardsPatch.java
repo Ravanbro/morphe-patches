@@ -341,6 +341,10 @@ public final class RoundedPostCardsPatch {
         final double luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255.0;
         isDarkTheme = luminance <= DARK_LUMINANCE;
         if (isDarkTheme) {
+            // Keep AMOLED black cards pure instead of lifting them to gray
+            if (red == 0 && green == 0 && blue == 0) {
+                return color;
+            }
             red = Math.round(red + (255 - red) * DARK_CARD_LIFT);
             green = Math.round(green + (255 - green) * DARK_CARD_LIFT);
             blue = Math.round(blue + (255 - blue) * DARK_CARD_LIFT);
