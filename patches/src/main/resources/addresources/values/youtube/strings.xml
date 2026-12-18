@@ -2831,6 +2831,8 @@ Automatic recording stops in incognito, when account identity is unavailable, or
     <string name="morphe_shorts_playback_speed_default_title">Default playback speed on Shorts</string>
     <string name="morphe_shorts_remember_playback_speed_title">Remember playback speed on Shorts</string>
     <string name="morphe_shorts_remember_playback_speed_summary">Applies your manual Shorts speed selection to all future Shorts. If off, the speed returns to default after closing the Shorts player</string>
+    <string name="morphe_disable_shorts_hold_to_speed_title">Disable hold to 2x in Shorts</string>
+    <string name="morphe_disable_shorts_hold_to_speed_summary">Stops Shorts from speeding up while the screen is held, so a long press does not trigger 2x playback</string>
 
     <!-- video.speed.replay.replaySlowerPatch -->
     <string name="morphe_replay_video_button_title">Show Replay slower button</string>

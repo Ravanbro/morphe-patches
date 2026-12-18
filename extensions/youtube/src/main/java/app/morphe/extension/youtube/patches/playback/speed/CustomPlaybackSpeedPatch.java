@@ -187,6 +187,15 @@ public class CustomPlaybackSpeedPatch {
 
     /**
      * Injection point.
+     *
+     * @return If holding the Shorts player should not play faster.
+     */
+    public static boolean disableShortsTapAndHoldSpeed() {
+        return DISABLE_TAP_AND_HOLD_SPEED || Settings.DISABLE_SHORTS_HOLD_TO_SPEED.get();
+    }
+
+    /**
+     * Injection point.
      */
     public static boolean restoreOldPlaybackSpeedMenu() {
         return Settings.RESTORE_OLD_SPEED_MENU.get();

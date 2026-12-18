@@ -104,7 +104,8 @@ internal val rememberPlaybackSpeedPatch = patch {
                     entryValuesKey = null,
                     tag = "app.morphe.extension.youtube.settings.preference.CustomVideoSpeedListPreference"
                 ),
-                SwitchPreference("morphe_shorts_remember_playback_speed", summary = true)
+                SwitchPreference("morphe_shorts_remember_playback_speed", summary = true),
+                SwitchPreference("morphe_disable_shorts_hold_to_speed", summary = true)
             )
         )
 
@@ -122,6 +123,18 @@ internal val rememberPlaybackSpeedPatch = patch {
         if (is_21_11_or_greater) {
             SpeedmasterStartFingerprint.let {
                 it.method.apply {
+                    addInstructions(
+                        0,
+                        """
+                            invoke-static { }, $CUSTOM_SPEED_EXTENSION_CLASS->disableShortsTapAndHoldSpeed()Z
+                            move-result t0
+                            if-eqz t0, :continue
+                            return-void
+                            :continue
+                            nop
+                        """
+                    )
+
                     // The text above the player shows the speed.
                     val textIndex = indexOfFirstLiteralInstruction(
                         resourceId(ResourceType.STRING, "reel_speedmaster_indicator_text")
