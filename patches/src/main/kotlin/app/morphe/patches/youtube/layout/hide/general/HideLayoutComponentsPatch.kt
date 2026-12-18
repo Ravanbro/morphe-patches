@@ -553,6 +553,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_mix_playlists"),
             SwitchPreference("morphe_hide_movies_section"),
             SwitchPreference("morphe_hide_playables", summary = true),
+            SwitchPreference("morphe_hide_search_suggestions", summary = true),
             SwitchPreference("morphe_hide_search_term_thumbnails", summary = true),
             SwitchPreference("morphe_hide_ticket_shelf"),
             SwitchPreference("morphe_hide_web_search_results", summary = true),
@@ -1204,11 +1205,11 @@ val hideLayoutComponentsPatch = patch(
                         move-object/from16 v0, p1
                         iget-object v1, v0, $typedStringField
 
-                        # Check if the setting is enabled and if the typed string is empty.
+                        # Check if search suggestions or the 'You may like' section are hidden.
                         invoke-static { v1 }, $LAYOUT_COMPONENTS_FILTER->hideYouMayLikeSection(Ljava/lang/String;)Z
                         move-result v1
 
-                        # If the setting is disabled or the typed string is not empty, do nothing.
+                        # If the setting is disabled, do nothing.
                         if-eqz v1, :ignore
 
                         # Get a collection of search suggestions.

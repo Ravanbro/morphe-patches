@@ -1445,6 +1445,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <!-- 'Pull up for precise seeking', 'Release to cancel' and '2x' should be translated using the same localized wording YouTube displays for the hints.
           These hints appear in the video player while dragging the seekbar or holding to speed up playback. -->
     <string name="morphe_hide_player_gesture_hints_summary">Hides the hints shown during player gestures, such as \'Pull up for precise seeking\', \'Release to cancel\' and \'2x\'</string>
+    <string name="morphe_hide_search_suggestions_title">Hide search suggestions</string>
+    <string name="morphe_hide_search_suggestions_summary">Hides the search suggestions shown while typing in the search bar</string>
     <string name="morphe_hide_search_term_thumbnails_title">Hide search term thumbnails</string>
     <string name="morphe_hide_search_term_thumbnails_summary">Hides the thumbnail previews in the search autocomplete list</string>
     <!-- 'Show more' should be translated using the same localized wording YouTube displays for the button.

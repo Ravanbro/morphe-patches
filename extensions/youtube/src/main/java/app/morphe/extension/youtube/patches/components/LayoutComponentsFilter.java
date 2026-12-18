@@ -2646,9 +2646,13 @@ public final class LayoutComponentsFilter extends Filter {
      * Injection point.
      *
      * @param typedString   Keywords typed in the search bar.
-     * @return              Whether the setting is enabled and the typed string is empty.
+     * @return              Whether search suggestions are hidden or the 'You may like' section is hidden
+     *                      and the typed string is empty.
      */
     public static boolean hideYouMayLikeSection(String typedString) {
+        if (Settings.HIDE_SEARCH_SUGGESTIONS.get()) {
+            return true;
+        }
         return Settings.HIDE_YOU_MAY_LIKE_SECTION.get()
                 // The 'You may like' section is only visible when no search terms are entered.
                 // To avoid unnecessary collection traversals, filtering is performed only when the typedString is empty.
