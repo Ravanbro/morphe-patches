@@ -12,6 +12,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.Rect;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -169,7 +170,7 @@ public final class CopyTextPatch {
         }
 
         Utils.setClipboard(text);
-        Utils.showSnackbarShort(str(touchedToastKey));
+        showCopyConfirmation(touchedToastKey);
         return true;
     };
 
@@ -680,6 +681,15 @@ public final class CopyTextPatch {
     }
 
     /**
+     * Android 13 and newer show their own clipboard confirmation, so another message is redundant.
+     */
+    private static void showCopyConfirmation(String toastKey) {
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+            Utils.showSnackbarShort(str(toastKey));
+        }
+    }
+
+    /**
      * Shows the text in a dialog where any part of it can be selected and copied.
      */
     private static void showSelectTextDialog(Context context, String text) {
@@ -690,7 +700,7 @@ public final class CopyTextPatch {
                     .setMessageSelectable()
                     .setOkButton(str("morphe_copy_select_text_copy_all"), () -> {
                         Utils.setClipboard(text);
-                        Utils.showSnackbarShort(str("morphe_copy_select_text_success"));
+                        showCopyConfirmation("morphe_copy_select_text_success");
                     })
                     .setCancelButton()
                     .show();
