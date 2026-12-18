@@ -239,6 +239,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_comments_none_yet"),
             SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
             SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
+            SwitchPreference("morphe_hide_comments_profile_pictures", summary = true),
             SwitchPreference("morphe_hide_comments_topics", summary = true),
             SwitchPreference("morphe_hide_comments_visit_the_community_section")
         )

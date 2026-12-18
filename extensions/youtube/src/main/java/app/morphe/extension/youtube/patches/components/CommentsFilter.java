@@ -117,6 +117,7 @@ public class CommentsFilter extends Filter {
     private final StringFilterGroup emojiButton;
     private final StringFilterGroup gifsAndImages;
     private final StringFilterGroup menuButton;
+    private final StringFilterGroup profilePictures;
     private final StringFilterGroup translateButton;
 
     public CommentsFilter() {
@@ -241,6 +242,11 @@ public class CommentsFilter extends Filter {
                 "|carousel_item.e"
         );
 
+        profilePictures = new StringFilterGroup(
+                Settings.HIDE_COMMENTS_PROFILE_PICTURES,
+                "avatar.e"
+        );
+
         var thanksButton = new StringFilterGroup(
                 Settings.HIDE_COMMENTS_THANKS_BUTTON,
                 "super_thanks_button.e"
@@ -293,6 +299,7 @@ public class CommentsFilter extends Filter {
                 menuButton,
                 noCommentsYet,
                 previewComment,
+                profilePictures,
                 thanksButton,
                 timedReactions,
                 timestampButton,
@@ -372,6 +379,11 @@ public class CommentsFilter extends Filter {
 
         if (matchedGroup == menuButton) {
             return Utils.contains(path, COMMENT_PATH);
+        }
+
+        if (matchedGroup == profilePictures) {
+            // Avatars also appear outside comments, such as in the channel row of videos and posts.
+            return Utils.contains(path, "comment");
         }
 
         if (matchedGroup == translateButton) {
