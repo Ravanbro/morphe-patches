@@ -483,4 +483,19 @@
         <item>unlisted</item>
         <item>public</item>
     </string-array>
+    <!-- video.quality.prioritizeCodecsPatch -->
+    <string-array name="morphe_music_video_codec_priority_entries">
+        <item>@string/morphe_music_video_codec_priority_entry_default</item>
+        <item>@string/morphe_music_video_codec_priority_entry_av1_no_fallback</item>
+        <item>@string/morphe_music_video_codec_priority_entry_av1_fallback</item>
+        <item>@string/morphe_music_video_codec_priority_entry_highest_resolution_no_fallback</item>
+        <item>@string/morphe_music_video_codec_priority_entry_highest_resolution_fallback</item>
+    </string-array>
+    <string-array name="morphe_music_video_codec_priority_entry_values">
+        <item>DEFAULT</item>
+        <item>AV1_NO_FALLBACK</item>
+        <item>AV1_FALLBACK</item>
+        <item>HIGHEST_RESOLUTION_NO_FALLBACK</item>
+        <item>HIGHEST_RESOLUTION_FALLBACK</item>
+    </string-array>
 </resources>

@@ -37,6 +37,17 @@ public final class PrioritizeVideoQualityPatch {
 
     private static final boolean PRIORITIZE_VIDEO_QUALITY = SharedYouTubeSettings.PRIORITIZE_VIDEO_QUALITY.get();
 
+    /** Lowest preferred codec height that counts as acceptable without falling back to H.264. */
+    private static final int MINIMUM_PREFERRED_HEIGHT = 720;
+
+    public enum CodecPriority {
+        DEFAULT,
+        AV1_NO_FALLBACK,
+        AV1_FALLBACK,
+        HIGHEST_RESOLUTION_NO_FALLBACK,
+        HIGHEST_RESOLUTION_FALLBACK
+    }
+
     /**
      * Injection point.
      * <p>
@@ -55,6 +66,7 @@ public final class PrioritizeVideoQualityPatch {
      * This function removes all VP9 codecs if the highest resolution video codec is AVC.
      */
     public static List<FormatInterface> prioritizeVideoQuality(String videoId, List<FormatInterface> adaptiveFormats) {
+        List<FormatInterface> formats = prioritizeCodecs(videoId, adaptiveFormats);
         if (PRIORITIZE_VIDEO_QUALITY) {
             try {
                 int maxHeightAVC = -1;
@@ -63,7 +75,7 @@ public final class PrioritizeVideoQualityPatch {
                 // such as 1078x1920 of a Short that is shown as 1080p.
                 int largestHeightAVC = -1;
                 int largestHeightVP9 = -1;
-                for (FormatInterface format : adaptiveFormats) {
+                for (FormatInterface format : formats) {
                     String mimeType = format.patch_getMimeType();
                     if (mimeType == null || !mimeType.contains("video")) {
                         continue;
@@ -105,7 +117,7 @@ public final class PrioritizeVideoQualityPatch {
                         ", maxHeightVP9: " + finalMaxHeightVP + ", shouldRemoveVP9: " + shouldRemoveVP9);
 
                 if (shouldRemoveVP9) {
-                    return adaptiveFormats.stream()
+                    return formats.stream()
                             .filter(format -> {
                                 String mimeType = format.patch_getMimeType();
                                 return mimeType == null || !mimeType.contains("video") || !mimeType.contains("vp9");
@@ -117,6 +129,90 @@ public final class PrioritizeVideoQualityPatch {
             }
         }
 
-        return adaptiveFormats;
+        return formats;
+    }
+
+    private static List<FormatInterface> prioritizeCodecs(String videoId, List<FormatInterface> adaptiveFormats) {
+        try {
+            final CodecPriority priority = SharedYouTubeSettings.VIDEO_CODEC_PRIORITY.get();
+            if (priority == CodecPriority.DEFAULT) {
+                return adaptiveFormats;
+            }
+
+            int maxAv1 = -1;
+            int maxVp9 = -1;
+            for (FormatInterface format : adaptiveFormats) {
+                if (!isVideo(format)) continue;
+                final String mimeType = format.patch_getMimeType();
+                final int height = qualityOf(format);
+                if (isAv1(mimeType)) {
+                    maxAv1 = Math.max(maxAv1, height);
+                } else if (isVp9(mimeType)) {
+                    maxVp9 = Math.max(maxVp9, height);
+                }
+            }
+
+            final boolean av1Priority = priority == CodecPriority.AV1_NO_FALLBACK
+                    || priority == CodecPriority.AV1_FALLBACK;
+            final boolean fallback = priority == CodecPriority.AV1_FALLBACK
+                    || priority == CodecPriority.HIGHEST_RESOLUTION_FALLBACK;
+            final int maxPreferred = Math.max(maxAv1, maxVp9);
+            if (maxPreferred <= 0) {
+                return adaptiveFormats;
+            }
+            if (fallback && maxPreferred < MINIMUM_PREFERRED_HEIGHT) {
+                return adaptiveFormats;
+            }
+
+            final int targetHeight;
+            final boolean targetAv1;
+            if (av1Priority) {
+                targetAv1 = fallback ? maxAv1 >= MINIMUM_PREFERRED_HEIGHT : maxAv1 > 0;
+                if (!targetAv1 && maxVp9 <= 0) {
+                    return adaptiveFormats;
+                }
+                targetHeight = targetAv1 ? maxAv1 : maxVp9;
+            } else {
+                targetHeight = maxPreferred;
+                targetAv1 = maxAv1 == maxPreferred;
+            }
+
+            final int finalTargetHeight = targetHeight;
+            final boolean finalTargetAv1 = targetAv1;
+            Logger.printDebug(() -> "videoId: " + videoId + ", codec priority: " + priority
+                    + ", targetAv1: " + finalTargetAv1 + ", targetHeight: " + finalTargetHeight
+                    + ", maxAv1: " + maxAv1 + ", maxVp9: " + maxVp9);
+            return adaptiveFormats.stream()
+                    .filter(format -> {
+                        if (!isVideo(format)) return true;
+                        final String mimeType = format.patch_getMimeType();
+                        final boolean matchesCodec = finalTargetAv1 ? isAv1(mimeType) : isVp9(mimeType);
+                        if (!matchesCodec) return false;
+                        return av1Priority || qualityOf(format) == finalTargetHeight;
+                    })
+                    .collect(Collectors.toList());
+        } catch (Exception ex) {
+            Logger.printException(() -> "Failed to prioritize codecs", ex);
+            return adaptiveFormats;
+        }
+    }
+
+    private static boolean isVideo(FormatInterface format) {
+        final String mimeType = format.patch_getMimeType();
+        return mimeType != null && mimeType.contains("video");
+    }
+
+    private static boolean isAv1(String mimeType) {
+        return mimeType != null && (mimeType.contains("av01") || mimeType.contains("av1"));
+    }
+
+    private static boolean isVp9(String mimeType) {
+        return mimeType != null && (mimeType.contains("vp9") || mimeType.contains("vp09"));
+    }
+
+    private static int qualityOf(FormatInterface format) {
+        final int width = format.patch_getWidth();
+        final int height = format.patch_getHeight();
+        return width > 0 && width < height ? width : height;
     }
 }

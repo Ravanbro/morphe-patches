@@ -308,6 +308,14 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <string name="morphe_music_video_effect_menu_summary">Adds Video effect to the player menu while a video plays</string>
     <string name="morphe_music_video_effect_next_video">The effect shows from the next video</string>
 
+    <!-- video.quality.prioritizeCodecsPatch -->
+    <string name="morphe_music_video_codec_priority_title">Prioritize codecs</string>
+    <string name="morphe_music_video_codec_priority_entry_default">Off</string>
+    <string name="morphe_music_video_codec_priority_entry_av1_no_fallback">AV1 first, no H.264 fallback</string>
+    <string name="morphe_music_video_codec_priority_entry_av1_fallback">AV1 first, fall back to H.264 below 720p</string>
+    <string name="morphe_music_video_codec_priority_entry_highest_resolution_no_fallback">Highest resolution AV1/VP9, no H.264 fallback</string>
+    <string name="morphe_music_video_codec_priority_entry_highest_resolution_fallback">Highest resolution AV1/VP9, fall back to H.264 below 720p</string>
+
     <!-- video.quality.modernVideoQualityMenuPatch -->
     <string name="morphe_music_modern_video_quality_menu_title">Modern quality menu</string>
     <string name="morphe_music_modern_video_quality_menu_summary">Shows the video qualities in a menu with the same style as the player menu</string>
